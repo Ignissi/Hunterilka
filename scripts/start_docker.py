@@ -17,6 +17,7 @@ if portable_libs.is_dir():
     site.addsitedir(str(portable_libs))
 
 import psycopg
+from scripts.demo_snapshot import cached_snapshot
 from src import db
 
 # Даже незаконченный источник или старый журнал означают, что база уже используется.
@@ -58,7 +59,7 @@ def docker_compose():
     return [docker, "compose", "--project-name", "hunterilka-v2", "--file", str(ROOT / "docker-compose.yml")]
 
 
-def prepare_database(compose, snapshot):
+def prepare_database(compose, snapshot, *, fetch_missing_demo=False):
     print("Запускаю PostgreSQL в Docker. Первый запуск может загрузить образ postgres:16.", flush=True)
     subprocess.run([*compose, "up", "--detach", "--no-recreate", "--wait", "--wait-timeout", "120", "postgres"],
                    check=True)
@@ -73,8 +74,10 @@ def prepare_database(compose, snapshot):
         db.init_schema(conn)
         if conn.execute(HAS_DATA).fetchone()["present"]:
             print("Открываю существующую базу Docker.", flush=True)
-        elif snapshot.is_file():
+        elif snapshot.is_file() or fetch_missing_demo:
             db.acquire_writer(conn)
+            if not snapshot.is_file():
+                snapshot = cached_snapshot()
             print("База Docker пуста. Загружаю демонстрацию один раз.", flush=True)
             restore_demo(compose, snapshot)
             print("Подготавливаю статистику PostgreSQL для быстрых запросов.", flush=True)
@@ -82,6 +85,18 @@ def prepare_database(compose, snapshot):
         else:
             print("База Docker готова к приёму переводов.", flush=True)
     return url
+
+
+def copy_snapshot(compose, snapshot, destination):
+    if snapshot.suffix != '.dump':
+        with lzma.open(snapshot, 'rb') as source:
+            shutil.copyfileobj(source, destination, length=1024 * 1024)
+        return
+
+    script = (ROOT / 'scripts' / 'restore_demo_dump.sh').read_text(encoding='utf-8')
+    with snapshot.open('rb') as dump:
+        subprocess.run([*compose, 'exec', '-T', 'postgres', 'sh', '-ec', script], stdin=dump,
+                       stdout=destination, check=True)
 
 
 def restore_demo(compose, snapshot):
@@ -92,10 +107,11 @@ def restore_demo(compose, snapshot):
                    f"DO $$ BEGIN IF ({HAS_DATA}) THEN RAISE EXCEPTION 'Database already contains data'; "
                    "END IF; END $$;\n")
     # COMMIT передаётся только после полной распаковки, чтобы повреждённая копия откатывалась.
-    with lzma.open(snapshot, "rb") as source, subprocess.Popen(command, stdin=subprocess.PIPE) as proc:
+    with subprocess.Popen(command, stdin=subprocess.PIPE) as proc:
         try:
             proc.stdin.write(b"BEGIN;\n" + check_empty.encode("ascii"))
-            shutil.copyfileobj(source, proc.stdin, length=1024 * 1024)
+            proc.stdin.flush()
+            copy_snapshot(compose, snapshot, proc.stdin)
             proc.stdin.write(b"\nCOMMIT;\n")
             proc.stdin.close()
             if proc.wait():
@@ -122,7 +138,8 @@ def main():
     parser.add_argument("--check", action="store_true", help="Проверить базу Docker без открытия интерфейса")
     args = parser.parse_args()
     os.chdir(ROOT)
-    os.environ["HUNTERILKA_DB"] = prepare_database(docker_compose(), ROOT / "demo" / "docker-data.sql.xz")
+    os.environ["HUNTERILKA_DB"] = prepare_database(docker_compose(), ROOT / "demo" / "docker-data.sql.xz",
+                                                  fetch_missing_demo=True)
     if args.check:
         return
     from streamlit.web import cli

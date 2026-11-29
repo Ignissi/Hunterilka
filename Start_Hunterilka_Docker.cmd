@@ -5,7 +5,7 @@ cd /d "%~dp0"
 set "PYTHONUTF8=1"
 if exist "runtime\python.exe" goto portable
 if exist ".venv\Scripts\python.exe" goto venv
-python "scripts\start_docker.py" %*
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\windows_runtime.ps1" %*
 goto done
 :portable
 "runtime\python.exe" -u "scripts\start_docker.py" %*

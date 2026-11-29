@@ -61,8 +61,14 @@ docs/code_map.md
 docs/system_guide.md
 docs/validation.md
 
-# Обученные модели поставляются отдельным комплектом
+# Модели учебного эксперимента входят в репозиторий. Другие локальные модели остаются вне Git.
 artifacts/*.cbm
 artifacts/*.joblib
 artifacts/model_meta.json
 artifacts/feature_manifest.json
+!artifacts/A_balanced.cbm
+!artifacts/A_plain.cbm
+!artifacts/B_balanced.cbm
+!artifacts/B_plain.cbm
+!artifacts/isolation_forest.joblib
+!artifacts/model_meta.json
