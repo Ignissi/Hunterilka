@@ -1,4 +1,4 @@
-﻿param([Parameter(ValueFromRemainingArguments = $true)][string[]]$LaunchArgs)
+﻿$LaunchArgs = @($args)
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -9,8 +9,8 @@ $cache = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Hunte
 $requirements = Join-Path $root 'requirements.txt'
 $key = (Get-FileHash -LiteralPath $requirements -Algorithm SHA256).Hash.ToLowerInvariant().Substring(0, 16)
 $name = "3.12.10-x64-$key"
-$installed = Join-Path $cache $name
-$python = Join-Path $installed 'tools\python.exe'
+$reference = Join-Path $cache "$name.current"
+$python = Join-Path (Join-Path $cache $name) 'tools\python.exe'
 
 try {
     [void][IO.Directory]::CreateDirectory($cache)
@@ -18,13 +18,20 @@ try {
     try {
         try { [void]$mutex.WaitOne() } catch [Threading.AbandonedMutexException] { }
         try {
+            if (Test-Path -LiteralPath $reference -PathType Leaf) {
+                $instance = [IO.File]::ReadAllText($reference).Trim()
+                if ($instance -match '^[0-9a-f]{32}$') {
+                    $python = Join-Path (Join-Path $cache $instance) 'tools\python.exe'
+                }
+            }
             if (-not (Test-Path -LiteralPath $python -PathType Leaf)) {
                 Write-Host 'Первый запуск. Готовлю Python и библиотеки для Хантерилки. Оставьте это окно открытым.'
-                $temp = Join-Path $cache ([Guid]::NewGuid().ToString('N'))
-                [void][IO.Directory]::CreateDirectory($temp)
+                $instance = [Guid]::NewGuid().ToString('N')
+                $installed = Join-Path $cache $instance
+                $python = Join-Path $installed 'tools\python.exe'
+                $package = Join-Path $cache "$instance.nupkg"
+                $ready = $false
                 try {
-                    $package = Join-Path $temp 'python.nupkg'
-                    $staging = Join-Path $temp 'runtime'
                     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
                     $web = [Net.WebClient]::new()
                     try { $web.DownloadFile($packageUrl, $package) } finally { $web.Dispose() }
@@ -32,16 +39,20 @@ try {
                         throw 'Загруженный файл Python повреждён. Повторите запуск.'
                     }
                     Add-Type -AssemblyName System.IO.Compression.FileSystem
-                    [IO.Compression.ZipFile]::ExtractToDirectory($package, $staging)
-                    $setupPython = Join-Path $staging 'tools\python.exe'
+                    [IO.Compression.ZipFile]::ExtractToDirectory($package, $installed)
                     $env:PYTHONNOUSERSITE = '1'
-                    & $setupPython -m pip --disable-pip-version-check install --only-binary=:all: --no-warn-script-location -r $requirements
+                    & $python -m pip --disable-pip-version-check install --only-binary=:all: --no-warn-script-location -r $requirements
                     if ($LASTEXITCODE -ne 0) { throw 'Не удалось установить библиотеки. Проверьте интернет и повторите запуск.' }
-                    & $setupPython -c 'import catboost, networkx, numpy, pandas, psycopg, pyarrow, pyvis, sklearn, streamlit'
+                    & $python -c 'import catboost, networkx, numpy, pandas, psycopg, pyarrow, pyvis, sklearn, streamlit'
                     if ($LASTEXITCODE -ne 0) { throw 'Проверка библиотек завершилась ошибкой.' }
-                    [IO.Directory]::Move($staging, $installed)
+                    # Публикуем только имя проверенной среды. Загруженные в Windows DLL остаются на месте.
+                    [IO.File]::WriteAllText($reference, $instance)
+                    $ready = $true
                 } finally {
-                    Remove-Item -LiteralPath $temp -Recurse -Force -ErrorAction SilentlyContinue
+                    Remove-Item -LiteralPath $package -Force -ErrorAction SilentlyContinue
+                    if (-not $ready) {
+                        Remove-Item -LiteralPath $installed -Recurse -Force -ErrorAction SilentlyContinue
+                    }
                 }
             }
         } finally { $mutex.ReleaseMutex() }
