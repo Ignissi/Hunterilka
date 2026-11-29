@@ -1,5 +1,6 @@
 """Запуск рабочего места с PostgreSQL 16 из docker-compose.yml."""
 import argparse
+import http.client
 import lzma
 import os
 from pathlib import Path
@@ -8,7 +9,9 @@ import site
 import socket
 import subprocess
 import sys
+import threading
 import time
+import webbrowser
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -133,6 +136,23 @@ def interface_port():
         return sock.getsockname()[1]
 
 
+def open_ready_interface(port):
+    deadline = time.monotonic() + 60
+    while time.monotonic() < deadline:
+        connection = http.client.HTTPConnection('127.0.0.1', port, timeout=1)
+        try:
+            connection.request('GET', '/_stcore/health')
+            response = connection.getresponse()
+            if response.status == 200 and response.read() == b'ok':
+                webbrowser.open(f'http://127.0.0.1:{port}')
+                return
+        except (OSError, http.client.HTTPException):
+            pass
+        finally:
+            connection.close()
+        time.sleep(0.25)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Проверить базу Docker без открытия интерфейса")
@@ -146,8 +166,9 @@ def main():
 
     port = interface_port()
     print(f"Хантерилка · Docker. Откроется http://127.0.0.1:{port}. Оставьте это окно открытым.", flush=True)
+    threading.Thread(target=open_ready_interface, args=(port,), daemon=True).start()
     sys.argv = ["streamlit", "run", str(ROOT / "app.py"), "--server.address=127.0.0.1",
-                f"--server.port={port}", "--server.headless=false", "--server.fileWatcherType=none",
+                f"--server.port={port}", "--server.headless=true", "--server.fileWatcherType=none",
                 "--browser.gatherUsageStats=false"]
     cli.main()
 
