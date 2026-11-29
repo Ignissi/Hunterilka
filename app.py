@@ -15,6 +15,7 @@ from src.patterns import FAMILY_NAMES
 from src.report import number
 from src.storage import ROOT, read_json
 from src.visualization import case_graph
+from src.ui_theme import THEME_BUTTON
 
 
 SCHEME_TEXT = {
@@ -38,14 +39,17 @@ st.markdown("""
 h1 {font-size:2rem !important; letter-spacing:-.05em; font-weight:650 !important;}
 h2 {font-size:1.3rem !important; letter-spacing:-.025em;}
 h3 {font-size:1.05rem !important;}
-div[data-testid="stMetric"] {border-top:1px solid #30415b; padding:14px 0 5px;}
+div[data-testid="stMetric"] {border-top:1px solid color-mix(in srgb, currentColor 27%, transparent); padding:14px 0 5px;}
 div[data-testid="stMetricValue"] {font-size:1.6rem;}
-.eyebrow {font:12px monospace;letter-spacing:.17em;color:#f35c69;margin:0 0 10px;}
-.subline {color:#9aaec9;font-size:15px;margin-bottom:24px;}
+.eyebrow {font:12px monospace;letter-spacing:.17em;color:var(--text-color);opacity:.82;margin:0 0 10px;}
+.subline {color:var(--text-color);opacity:.84;font-size:15px;margin-bottom:24px;}
 </style>
 """, unsafe_allow_html=True)
 st.markdown('<div class="eyebrow">HUNTER / GRAPH INTELLIGENCE / V2</div>', unsafe_allow_html=True)
-st.title("Hunterилка · граф финансовых операций")
+title_col, theme_col = st.columns([5, 1.35], vertical_alignment="center")
+title_col.title("Hunterилка · граф финансовых операций")
+with theme_col:
+    components.html(THEME_BUTTON, height=38, scrolling=False)
 st.markdown('<div class="subline">Поток операций → динамический граф → два уровня анализа → случай → решение специалиста.</div>',
             unsafe_allow_html=True)
 

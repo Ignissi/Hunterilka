@@ -10,6 +10,7 @@ import networkx as nx
 from pyvis.network import Network
 
 from src.storage import short_hash
+from src.ui_theme import GRAPH_THEME
 
 
 DISPLAY_NODES = 40
@@ -165,7 +166,7 @@ network.on('click', function(params) {
 });
 network.fit({animation:false});
 </script>'''.replace("PAYLOAD", payload)
-    rendered = rendered.replace("</body>", panel + script + "</body>")
+    rendered = rendered.replace("</body>", panel + script + GRAPH_THEME + "</body>")
 
     counts = {
         "shown": len(shown_events), "total": len(all_events), "nodes": len(nodes),
