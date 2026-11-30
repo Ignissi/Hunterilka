@@ -1,0 +1,2310 @@
+{
+  "date": "2026-11-30",
+  "application_commit": "74b71089af0694df0906d0c968b4fe508a920c1e",
+  "environment": {
+    "os": "Debian GNU/Linux 13",
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "postgresql": "16.2",
+    "chromium": "158.0.8127.0",
+    "database_required": true,
+    "application_dependencies": "requirements.txt",
+    "database_isolation": "isolated test databases; loopback TCP",
+    "display": "headless"
+  },
+  "unittest": {
+    "command": "python -m unittest discover -s tests -v",
+    "total": 63,
+    "passed": [
+      "test_contracts.ContractTests.test_same_columns_do_not_make_changed_window_compatible",
+      "test_contracts.ContractTests.test_single_class_period_is_reportable",
+      "test_core.CoreTests.test_all_families_are_found",
+      "test_core.CoreTests.test_composite_account_key",
+      "test_core.CoreTests.test_currency_sums_are_separate",
+      "test_core.CoreTests.test_cycle_requires_time_order",
+      "test_core.CoreTests.test_duplicate_and_late_events_rejected",
+      "test_core.CoreTests.test_equal_time_cycle_is_marked",
+      "test_core.CoreTests.test_future_does_not_change_past",
+      "test_core.CoreTests.test_label_does_not_change_features",
+      "test_core.CoreTests.test_new_account_features",
+      "test_core.CoreTests.test_order_inside_minute_does_not_matter",
+      "test_core.CoreTests.test_same_minute_has_no_internal_history",
+      "test_core.CoreTests.test_search_budget_stops_walk",
+      "test_core.CoreTests.test_search_works_without_models",
+      "test_core.CoreTests.test_short_window_expires_independently",
+      "test_core.CoreTests.test_window_expiry",
+      "test_core.ImportTests.test_invalid_and_crypto_rows_are_dropped",
+      "test_core.ImportTests.test_sorting_ids_and_labels",
+      "test_db.DatabaseTests.test_case_versions_and_reviews",
+      "test_db.DatabaseTests.test_case_without_signal_is_not_built",
+      "test_db.DatabaseTests.test_transactions_roundtrip_and_window",
+      "test_demo_snapshot.SnapshotDownloadTests.test_mismatched_range_truncation_or_corruption_is_rejected",
+      "test_demo_snapshot.SnapshotDownloadTests.test_partial_response",
+      "test_demo_snapshot.SnapshotDownloadTests.test_proxy_returns_the_entire_resource",
+      "test_incoming.IncomingDatabaseTests.test_committed_batch_before_file_ack_can_be_retried",
+      "test_incoming.IncomingDatabaseTests.test_failure_keeps_file_and_database_cursor",
+      "test_incoming.IncomingDatabaseTests.test_history_then_scoring_and_restart",
+      "test_incoming.IncomingDatabaseTests.test_new_feed_scores_and_archives_without_dataset_split",
+      "test_incoming.IncomingDatabaseTests.test_old_schema_migration_preserves_progress",
+      "test_incoming.IncomingFormatTests.test_new_dates_without_labels_or_training_manifest",
+      "test_incoming.IncomingFormatTests.test_rejects_invalid_amounts",
+      "test_incoming.IncomingFormatTests.test_rejects_labels_and_invalid_ids",
+      "test_incoming.IncomingFormatTests.test_rejects_mixed_minutes_duplicate_ids_and_wrong_filename",
+      "test_incoming.IncomingFormatTests.test_rejects_partial_minute_and_ambiguous_key",
+      "test_incoming.IncomingFormatTests.test_timezone_normalizes_to_utc",
+      "test_metrics.MetricTests.test_budget_threshold_respects_ties",
+      "test_metrics.MetricTests.test_period_metrics_split_tail",
+      "test_metrics.MetricTests.test_period_metrics_without_tail",
+      "test_metrics.MetricTests.test_split_keeps_equal_times_together",
+      "test_metrics.MetricTests.test_top_k_counts_positives",
+      "test_recovery.RecoveryTests.test_demo_preserves_versions_reviews_and_dates",
+      "test_recovery.RecoveryTests.test_failure_after_case_write_rolls_back_case_and_cursor",
+      "test_recovery.RecoveryTests.test_failure_after_insert_rolls_back_entire_minute",
+      "test_recovery.RecoveryTests.test_large_minute_is_not_split_by_history_batch",
+      "test_recovery.RecoveryTests.test_missing_demo_does_not_clear_database",
+      "test_recovery.RecoveryTests.test_new_model_or_settings_cannot_resume_old_source",
+      "test_recovery.RecoveryTests.test_partial_warmup_resumes_complete_minutes",
+      "test_recovery.RecoveryTests.test_restart_keeps_same_cases_scores_and_vectors",
+      "test_recovery.RecoveryTests.test_retry_committed_group_does_not_duplicate",
+      "test_report.ReportTests.test_whole_test_in_readme_and_slices_in_report",
+      "test_reviews.ReviewTests.test_demo_roundtrip_keeps_withdrawals",
+      "test_reviews.ReviewTests.test_legacy_duplicate_and_empty_rows_can_be_withdrawn",
+      "test_reviews.ReviewTests.test_only_consecutive_equal_decisions_are_duplicates",
+      "test_reviews.ReviewTests.test_required_fields_and_status_leave_journal_unchanged",
+      "test_reviews.ReviewTests.test_review_edits_never_scan_all_transfers_in_the_fragment_or_request_a_full_rerun",
+      "test_reviews.ReviewTests.test_review_form_checks_input_resubmission_and_removal",
+      "test_reviews.ReviewTests.test_simultaneous_saves_create_one_entry",
+      "test_reviews.ReviewTests.test_withdraw_selected_entry_and_restore_last_active_status",
+      "test_reviews.ReviewTests.test_withdrawal_and_case_status_roll_back_together",
+      "test_service.ServiceTests.test_minute_groups",
+      "test_service.ServiceTests.test_small_transfer_makes_no_case",
+      "test_service.ServiceTests.test_stream_creates_cases_and_cleans_window"
+    ],
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0
+  },
+  "coursework": {
+    "file": [
+      {
+        "id": "ЧЯ-1",
+        "method": "ЭР",
+        "input": "Два перевода с ID 2 и 1",
+        "expected": {
+          "ids": [
+            1,
+            2
+          ]
+        },
+        "observed": {
+          "ids": [
+            1,
+            2
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "ЧЯ-2",
+        "method": "ГЗ",
+        "input": "Файл 67 108 864 байта",
+        "expected": {
+          "ids": [
+            1
+          ]
+        },
+        "observed": {
+          "ids": [
+            1
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "ЧЯ-3",
+        "method": "ГЗ",
+        "input": "Файл 67 108 865 байт",
+        "expected": {
+          "exception": "ValueError",
+          "contains": "64 MiB"
+        },
+        "observed": {
+          "exception": "ValueError",
+          "message": "Ожидается обычный JSON-файл размером не более 64 MiB."
+        },
+        "passed": true
+      },
+      {
+        "id": "ЧЯ-4",
+        "method": "ПО",
+        "input": "Символьная ссылка на правильный файл",
+        "expected": {
+          "exception": "ValueError",
+          "contains": "обычный JSON-файл"
+        },
+        "observed": {
+          "exception": "ValueError",
+          "message": "Ожидается обычный JSON-файл размером не более 64 MiB."
+        },
+        "passed": true
+      },
+      {
+        "id": "ЧЯ-5",
+        "method": "ЭР",
+        "input": "Оборванный JSON",
+        "expected": {
+          "exception": "JSONDecodeError",
+          "contains": "Expecting value"
+        },
+        "observed": {
+          "exception": "JSONDecodeError",
+          "message": "Expecting value: line 1 column 12 (char 11)"
+        },
+        "passed": true
+      },
+      {
+        "id": "ЧЯ-6",
+        "method": "ГЗ",
+        "input": "Пустой массив events",
+        "expected": {
+          "exception": "ValueError",
+          "contains": "непустой массив events"
+        },
+        "observed": {
+          "exception": "ValueError",
+          "message": "Файл должен содержать непустой массив events."
+        },
+        "passed": true
+      },
+      {
+        "id": "ЧЯ-7",
+        "method": "ЭР",
+        "input": "Лишнее поле is_laundering",
+        "expected": {
+          "exception": "ValueError",
+          "contains": "Ожидаются поля"
+        },
+        "observed": {
+          "exception": "ValueError",
+          "message": "Ожидаются поля входного контракта без меток, split и дополнительных полей."
+        },
+        "passed": true
+      },
+      {
+        "id": "ЧЯ-8",
+        "method": "ЭР",
+        "input": "Отсутствует payment_format",
+        "expected": {
+          "exception": "ValueError",
+          "contains": "Ожидаются поля"
+        },
+        "observed": {
+          "exception": "ValueError",
+          "message": "Ожидаются поля входного контракта без меток, split и дополнительных полей."
+        },
+        "passed": true
+      },
+      {
+        "id": "ЧЯ-9",
+        "method": "ГЗ",
+        "input": "ID 2⁶³ − 1 и 0",
+        "expected": {
+          "ids": [
+            0,
+            9223372036854775807
+          ]
+        },
+        "observed": {
+          "ids": [
+            0,
+            9223372036854775807
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "ЧЯ-10",
+        "method": "ГЗ",
+        "input": "ID равен −1",
+        "expected": {
+          "exception": "ValueError",
+          "contains": "неотрицательным целым BIGINT"
+        },
+        "observed": {
+          "exception": "ValueError",
+          "message": "transaction_id должен быть неотрицательным целым BIGINT."
+        },
+        "passed": true
+      },
+      {
+        "id": "ЧЯ-11",
+        "method": "ГЗ",
+        "input": "ID равен 2⁶³",
+        "expected": {
+          "exception": "ValueError",
+          "contains": "неотрицательным целым BIGINT"
+        },
+        "observed": {
+          "exception": "ValueError",
+          "message": "transaction_id должен быть неотрицательным целым BIGINT."
+        },
+        "passed": true
+      },
+      {
+        "id": "ЧЯ-12",
+        "method": "ЭР",
+        "input": "ID задан строкой «5»",
+        "expected": {
+          "exception": "ValueError",
+          "contains": "неотрицательным целым BIGINT"
+        },
+        "observed": {
+          "exception": "ValueError",
+          "message": "transaction_id должен быть неотрицательным целым BIGINT."
+        },
+        "passed": true
+      },
+      {
+        "id": "ЧЯ-13",
+        "method": "ЭР",
+        "input": "Время 15:07:00+03:00",
+        "expected": {
+          "ids": [
+            1
+          ],
+          "timestamp": "2026-10-21T12:07:00"
+        },
+        "observed": {
+          "ids": [
+            1
+          ],
+          "timestamp": "2026-10-21T12:07:00"
+        },
+        "passed": true
+      },
+      {
+        "id": "ЧЯ-14",
+        "method": "ГЗ",
+        "input": "Время 12:07:30",
+        "expected": {
+          "exception": "ValueError",
+          "contains": "секунды"
+        },
+        "observed": {
+          "exception": "ValueError",
+          "message": "Вход сгруппирован по минутам: секунды должны быть равны нулю."
+        },
+        "passed": true
+      },
+      {
+        "id": "ЧЯ-15",
+        "method": "ЭР",
+        "input": "Счёт из трёх пробелов",
+        "expected": {
+          "exception": "ValueError",
+          "contains": "непустая строка"
+        },
+        "observed": {
+          "exception": "ValueError",
+          "message": "source_account: нужна непустая строка."
+        },
+        "passed": true
+      },
+      {
+        "id": "ЧЯ-16",
+        "method": "ЭР",
+        "input": "Счёт «12:34»",
+        "expected": {
+          "exception": "ValueError",
+          "contains": "двоеточие"
+        },
+        "observed": {
+          "exception": "ValueError",
+          "message": "source_account: двоеточие зарезервировано для составного ключа."
+        },
+        "passed": true
+      },
+      {
+        "id": "ЧЯ-17",
+        "method": "ГЗ",
+        "input": "Обе суммы «0»",
+        "expected": {
+          "ids": [
+            1
+          ],
+          "amount_paid": "0",
+          "amount_received": "0"
+        },
+        "observed": {
+          "ids": [
+            1
+          ],
+          "amount_paid": "0",
+          "amount_received": "0"
+        },
+        "passed": true
+      },
+      {
+        "id": "ЧЯ-18",
+        "method": "ГЗ",
+        "input": "Сумма «-0.01»",
+        "expected": {
+          "exception": "ValueError",
+          "contains": "неотрицательная сумма"
+        },
+        "observed": {
+          "exception": "ValueError",
+          "message": "amount_paid: нужна конечная неотрицательная сумма."
+        },
+        "passed": true
+      },
+      {
+        "id": "ЧЯ-19",
+        "method": "ПО",
+        "input": "Сумма «NaN»",
+        "expected": {
+          "exception": "ValueError",
+          "contains": "конечная неотрицательная"
+        },
+        "observed": {
+          "exception": "ValueError",
+          "message": "amount_paid: нужна конечная неотрицательная сумма."
+        },
+        "passed": true
+      },
+      {
+        "id": "ЧЯ-20",
+        "method": "ГЗ",
+        "input": "30 целых и 18 дробных цифр",
+        "expected": {
+          "ids": [
+            1
+          ],
+          "amount_paid": "999999999999999999999999999999.999999999999999999"
+        },
+        "observed": {
+          "ids": [
+            1
+          ],
+          "amount_paid": "999999999999999999999999999999.999999999999999999"
+        },
+        "passed": true
+      },
+      {
+        "id": "ЧЯ-21",
+        "method": "ГЗ",
+        "input": "19 дробных цифр",
+        "expected": {
+          "exception": "ValueError",
+          "contains": "18 дробных"
+        },
+        "observed": {
+          "exception": "ValueError",
+          "message": "amount_paid: допустимо до 30 целых и 18 дробных знаков."
+        },
+        "passed": true
+      },
+      {
+        "id": "ЧЯ-22",
+        "method": "ГЗ",
+        "input": "31 целая цифра",
+        "expected": {
+          "exception": "ValueError",
+          "contains": "30 целых"
+        },
+        "observed": {
+          "exception": "ValueError",
+          "message": "amount_paid: допустимо до 30 целых и 18 дробных знаков."
+        },
+        "passed": true
+      },
+      {
+        "id": "ЧЯ-23",
+        "method": "ЭР",
+        "input": "В одном файле 12:07 и 12:08",
+        "expected": {
+          "exception": "ValueError",
+          "contains": "одну полную минуту"
+        },
+        "observed": {
+          "exception": "ValueError",
+          "message": "Один файл должен содержать одну полную минуту."
+        },
+        "passed": true
+      },
+      {
+        "id": "ЧЯ-24",
+        "method": "ЭР",
+        "input": "Два перевода с ID 1",
+        "expected": {
+          "exception": "ValueError",
+          "contains": "повторяются"
+        },
+        "observed": {
+          "exception": "ValueError",
+          "message": "Идентификаторы операций внутри минуты повторяются."
+        },
+        "passed": true
+      },
+      {
+        "id": "ЧЯ-25",
+        "method": "ЭР",
+        "input": "Имя файла за 12:08 при данных за 12:07",
+        "expected": {
+          "exception": "ValueError",
+          "contains": "20261021T120700.json"
+        },
+        "observed": {
+          "exception": "ValueError",
+          "message": "Имя файла для этой минуты: 20261021T120700.json"
+        },
+        "passed": true
+      },
+      {
+        "id": "ЧЯ-26",
+        "method": "ЭР",
+        "input": "Сумма задана числом JSON 5",
+        "expected": {
+          "exception": "ValueError",
+          "contains": "десятичной строкой"
+        },
+        "observed": {
+          "exception": "ValueError",
+          "message": "amount_paid: сумма передаётся десятичной строкой."
+        },
+        "passed": true
+      },
+      {
+        "id": "ЧЯ-27",
+        "method": "ЭР",
+        "input": "Сумма задана строкой «abc»",
+        "expected": {
+          "exception": "ValueError",
+          "contains": "некорректная сумма"
+        },
+        "observed": {
+          "exception": "ValueError",
+          "message": "amount_paid: некорректная сумма."
+        },
+        "passed": true
+      },
+      {
+        "id": "ЧЯ-28",
+        "method": "ЭР",
+        "input": "Несуществующее 30 февраля",
+        "expected": {
+          "exception": "ValueError",
+          "contains": "Некорректное время"
+        },
+        "observed": {
+          "exception": "ValueError",
+          "message": "Некорректное время операции."
+        },
+        "passed": true
+      },
+      {
+        "id": "ЧЯ-29",
+        "method": "ЭР",
+        "input": "Массив вместо объекта JSON",
+        "expected": {
+          "exception": "ValueError",
+          "contains": "непустой массив events"
+        },
+        "observed": {
+          "exception": "ValueError",
+          "message": "Файл должен содержать непустой массив events."
+        },
+        "passed": true
+      },
+      {
+        "id": "ЧЯ-30",
+        "method": "ПО",
+        "input": "ID задан логическим значением true",
+        "expected": {
+          "exception": "ValueError",
+          "contains": "целым BIGINT"
+        },
+        "observed": {
+          "exception": "ValueError",
+          "message": "transaction_id должен быть неотрицательным целым BIGINT."
+        },
+        "passed": true
+      },
+      {
+        "id": "ЧЯ-31",
+        "method": "ЭР",
+        "input": "Байт FF в строке JSON",
+        "expected": {
+          "exception": "UnicodeDecodeError",
+          "contains": "utf-8"
+        },
+        "observed": {
+          "exception": "UnicodeDecodeError",
+          "message": "'utf-8' codec can't decode byte 0xff in position 12: invalid start byte"
+        },
+        "passed": true
+      },
+      {
+        "id": "ЧЯ-32",
+        "method": "ГЗ",
+        "input": "Сумма 10⁻¹⁸",
+        "expected": {
+          "ids": [
+            1
+          ],
+          "amount_paid": "0.000000000000000001"
+        },
+        "observed": {
+          "ids": [
+            1
+          ],
+          "amount_paid": "0.000000000000000001"
+        },
+        "passed": true
+      }
+    ],
+    "thresholds": [
+      {
+        "id": "ПСС-1",
+        "scores": [
+          0.49
+        ],
+        "anomaly": 0.99,
+        "expected": null,
+        "observed": null,
+        "passed": true
+      },
+      {
+        "id": "ПСС-2",
+        "scores": [
+          0.5
+        ],
+        "anomaly": 0.99,
+        "expected": [
+          true,
+          false
+        ],
+        "observed": [
+          true,
+          false
+        ],
+        "passed": true
+      },
+      {
+        "id": "ПСС-3",
+        "scores": [
+          0.49
+        ],
+        "anomaly": 1.0,
+        "expected": [
+          false,
+          true
+        ],
+        "observed": [
+          false,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "id": "ПСС-4",
+        "scores": [
+          0.5
+        ],
+        "anomaly": 1.0,
+        "expected": [
+          true,
+          true
+        ],
+        "observed": [
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "id": "ПСС-5",
+        "scores": [
+          0.1,
+          0.7,
+          0.2
+        ],
+        "anomaly": 0.3,
+        "expected": [
+          true,
+          false
+        ],
+        "observed": [
+          true,
+          false
+        ],
+        "passed": true
+      },
+      {
+        "id": "ПСС-6",
+        "scores": [],
+        "anomaly": null,
+        "expected": null,
+        "observed": null,
+        "passed": true
+      },
+      {
+        "id": "ПСС-7",
+        "scores": [],
+        "anomaly": 1.0,
+        "expected": [
+          false,
+          true
+        ],
+        "observed": [
+          false,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "id": "ПСС-8",
+        "scores": [
+          0.5
+        ],
+        "anomaly": null,
+        "expected": [
+          true,
+          false
+        ],
+        "observed": [
+          true,
+          false
+        ],
+        "passed": true
+      }
+    ],
+    "paths": [
+      {
+        "id": "БЯ-1",
+        "input": "A → A",
+        "target": [
+          "D1",
+          true
+        ],
+        "expected": [],
+        "observed": [],
+        "expected_limited": false,
+        "limited": false,
+        "decisions": {
+          "D1": [
+            true
+          ]
+        },
+        "required_witness": {},
+        "witness": {
+          "extension_lengths": []
+        },
+        "passed": true
+      },
+      {
+        "id": "БЯ-2",
+        "input": "B → A, затем A → B",
+        "target": [
+          "D3",
+          true
+        ],
+        "expected": [
+          [
+            "reciprocal",
+            2
+          ]
+        ],
+        "observed": [
+          [
+            "reciprocal",
+            2
+          ]
+        ],
+        "expected_limited": false,
+        "limited": false,
+        "decisions": {
+          "D1": [
+            false
+          ],
+          "L2a": [
+            false,
+            true
+          ],
+          "L2b": [
+            true
+          ],
+          "L3": [
+            true
+          ],
+          "D2": [
+            true
+          ],
+          "D3": [
+            true
+          ],
+          "L2c": [
+            true
+          ]
+        },
+        "required_witness": {
+          "closure_lengths": 2
+        },
+        "witness": {
+          "ages_minutes": [
+            1
+          ],
+          "equal_time": [
+            false
+          ],
+          "extension_lengths": [
+            2
+          ],
+          "closure_lengths": [
+            2
+          ],
+          "max_extended": [
+            2
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "БЯ-3",
+        "input": "Кольцо из трёх переводов",
+        "target": [
+          "D3",
+          true
+        ],
+        "expected": [
+          [
+            "cycle",
+            3
+          ]
+        ],
+        "observed": [
+          [
+            "cycle",
+            3
+          ]
+        ],
+        "expected_limited": false,
+        "limited": false,
+        "decisions": {
+          "D1": [
+            false
+          ],
+          "L2a": [
+            false,
+            true
+          ],
+          "L2b": [
+            true
+          ],
+          "L3": [
+            true
+          ],
+          "D2": [
+            true
+          ],
+          "D3": [
+            false,
+            true
+          ],
+          "D4": [
+            false
+          ],
+          "D5": [
+            false
+          ],
+          "D6": [
+            true
+          ],
+          "L2c": [
+            true
+          ]
+        },
+        "required_witness": {
+          "closure_lengths": 3
+        },
+        "witness": {
+          "ages_minutes": [
+            1,
+            2
+          ],
+          "equal_time": [
+            false
+          ],
+          "extension_lengths": [
+            2,
+            3
+          ],
+          "closure_lengths": [
+            3
+          ],
+          "max_extended": [
+            3
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "БЯ-4",
+        "input": "B → C, затем A → B, затем C → A",
+        "target": [
+          "D2",
+          false
+        ],
+        "expected": [],
+        "observed": [],
+        "expected_limited": false,
+        "limited": false,
+        "decisions": {
+          "D1": [
+            false
+          ],
+          "L2a": [
+            false,
+            true
+          ],
+          "L2b": [
+            true
+          ],
+          "L3": [
+            true
+          ],
+          "D2": [
+            false,
+            true
+          ],
+          "D3": [
+            false
+          ],
+          "D4": [
+            false
+          ],
+          "D5": [
+            false
+          ],
+          "D6": [
+            true
+          ],
+          "L2c": [
+            true
+          ]
+        },
+        "required_witness": {},
+        "witness": {
+          "ages_minutes": [
+            1,
+            2
+          ],
+          "equal_time": [
+            false
+          ],
+          "extension_lengths": [
+            2
+          ],
+          "max_extended": [
+            2
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "БЯ-5",
+        "input": "A → B → C → D",
+        "target": [
+          "D5",
+          true
+        ],
+        "expected": [
+          [
+            "chain",
+            3
+          ]
+        ],
+        "observed": [
+          [
+            "chain",
+            3
+          ]
+        ],
+        "expected_limited": false,
+        "limited": false,
+        "decisions": {
+          "D1": [
+            false
+          ],
+          "L2a": [
+            false,
+            true
+          ],
+          "L2b": [
+            true
+          ],
+          "L3": [
+            true
+          ],
+          "D2": [
+            true
+          ],
+          "D3": [
+            false
+          ],
+          "D4": [
+            false
+          ],
+          "D5": [
+            false,
+            true
+          ],
+          "D6": [
+            true
+          ],
+          "L2c": [
+            true
+          ]
+        },
+        "required_witness": {},
+        "witness": {
+          "ages_minutes": [
+            1,
+            2
+          ],
+          "equal_time": [
+            false
+          ],
+          "extension_lengths": [
+            2,
+            3
+          ],
+          "max_extended": [
+            3
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "БЯ-6",
+        "input": "C → B → C → D",
+        "target": [
+          "D4",
+          true
+        ],
+        "expected": [],
+        "observed": [],
+        "expected_limited": false,
+        "limited": false,
+        "decisions": {
+          "D1": [
+            false
+          ],
+          "L2a": [
+            false,
+            true
+          ],
+          "L2b": [
+            true
+          ],
+          "L3": [
+            true
+          ],
+          "D2": [
+            true
+          ],
+          "D3": [
+            false
+          ],
+          "D4": [
+            false,
+            true
+          ],
+          "D5": [
+            false
+          ],
+          "D6": [
+            true
+          ],
+          "L2c": [
+            true
+          ]
+        },
+        "required_witness": {},
+        "witness": {
+          "ages_minutes": [
+            1,
+            2
+          ],
+          "equal_time": [
+            false
+          ],
+          "extension_lengths": [
+            2,
+            3
+          ],
+          "max_extended": [
+            3
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "БЯ-7",
+        "input": "Цепь из семи переводов",
+        "target": [
+          "D6",
+          false
+        ],
+        "expected": [
+          [
+            "chain",
+            3
+          ],
+          [
+            "chain",
+            4
+          ],
+          [
+            "chain",
+            5
+          ]
+        ],
+        "observed": [
+          [
+            "chain",
+            3
+          ],
+          [
+            "chain",
+            4
+          ],
+          [
+            "chain",
+            5
+          ]
+        ],
+        "expected_limited": false,
+        "limited": false,
+        "decisions": {
+          "D1": [
+            false
+          ],
+          "L2a": [
+            false,
+            true
+          ],
+          "L2b": [
+            true
+          ],
+          "L3": [
+            true
+          ],
+          "D2": [
+            true
+          ],
+          "D3": [
+            false
+          ],
+          "D4": [
+            false
+          ],
+          "D5": [
+            false,
+            true
+          ],
+          "D6": [
+            false,
+            true
+          ],
+          "L2c": [
+            true
+          ]
+        },
+        "required_witness": {
+          "stopped_lengths": 6
+        },
+        "witness": {
+          "ages_minutes": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "equal_time": [
+            false
+          ],
+          "extension_lengths": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "stopped_lengths": [
+            6
+          ],
+          "max_extended": [
+            6
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "БЯ-8",
+        "input": "Кольцо из шести переводов",
+        "target": [
+          "D3",
+          true
+        ],
+        "expected": [
+          [
+            "chain",
+            3
+          ],
+          [
+            "chain",
+            4
+          ],
+          [
+            "chain",
+            5
+          ],
+          [
+            "cycle",
+            6
+          ]
+        ],
+        "observed": [
+          [
+            "chain",
+            3
+          ],
+          [
+            "chain",
+            4
+          ],
+          [
+            "chain",
+            5
+          ],
+          [
+            "cycle",
+            6
+          ]
+        ],
+        "expected_limited": false,
+        "limited": false,
+        "decisions": {
+          "D1": [
+            false
+          ],
+          "L2a": [
+            false,
+            true
+          ],
+          "L2b": [
+            true
+          ],
+          "L3": [
+            true
+          ],
+          "D2": [
+            true
+          ],
+          "D3": [
+            false,
+            true
+          ],
+          "D4": [
+            false
+          ],
+          "D5": [
+            false,
+            true
+          ],
+          "D6": [
+            true
+          ],
+          "L2c": [
+            true
+          ]
+        },
+        "required_witness": {
+          "closure_lengths": 6
+        },
+        "witness": {
+          "ages_minutes": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "equal_time": [
+            false
+          ],
+          "extension_lengths": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "closure_lengths": [
+            6
+          ],
+          "max_extended": [
+            6
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "БЯ-9",
+        "input": "Кольцо из семи переводов",
+        "target": [
+          "D6",
+          false
+        ],
+        "expected": [
+          [
+            "chain",
+            3
+          ],
+          [
+            "chain",
+            4
+          ],
+          [
+            "chain",
+            5
+          ]
+        ],
+        "observed": [
+          [
+            "chain",
+            3
+          ],
+          [
+            "chain",
+            4
+          ],
+          [
+            "chain",
+            5
+          ]
+        ],
+        "expected_limited": false,
+        "limited": false,
+        "decisions": {
+          "D1": [
+            false
+          ],
+          "L2a": [
+            false,
+            true
+          ],
+          "L2b": [
+            true
+          ],
+          "L3": [
+            true
+          ],
+          "D2": [
+            true
+          ],
+          "D3": [
+            false
+          ],
+          "D4": [
+            false
+          ],
+          "D5": [
+            false,
+            true
+          ],
+          "D6": [
+            false,
+            true
+          ],
+          "L2c": [
+            true
+          ]
+        },
+        "required_witness": {
+          "stopped_lengths": 6,
+          "max_extended": 6
+        },
+        "witness": {
+          "ages_minutes": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "equal_time": [
+            false
+          ],
+          "extension_lengths": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "stopped_lengths": [
+            6
+          ],
+          "max_extended": [
+            6
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "БЯ-10",
+        "input": "14 обратных переводов к одной операции",
+        "target": [
+          "L3",
+          false
+        ],
+        "expected": [
+          [
+            "reciprocal",
+            2
+          ],
+          [
+            "reciprocal",
+            2
+          ],
+          [
+            "reciprocal",
+            2
+          ],
+          [
+            "reciprocal",
+            2
+          ],
+          [
+            "reciprocal",
+            2
+          ],
+          [
+            "reciprocal",
+            2
+          ],
+          [
+            "reciprocal",
+            2
+          ],
+          [
+            "reciprocal",
+            2
+          ],
+          [
+            "reciprocal",
+            2
+          ],
+          [
+            "reciprocal",
+            2
+          ],
+          [
+            "reciprocal",
+            2
+          ],
+          [
+            "reciprocal",
+            2
+          ]
+        ],
+        "observed": [
+          [
+            "reciprocal",
+            2
+          ],
+          [
+            "reciprocal",
+            2
+          ],
+          [
+            "reciprocal",
+            2
+          ],
+          [
+            "reciprocal",
+            2
+          ],
+          [
+            "reciprocal",
+            2
+          ],
+          [
+            "reciprocal",
+            2
+          ],
+          [
+            "reciprocal",
+            2
+          ],
+          [
+            "reciprocal",
+            2
+          ],
+          [
+            "reciprocal",
+            2
+          ],
+          [
+            "reciprocal",
+            2
+          ],
+          [
+            "reciprocal",
+            2
+          ],
+          [
+            "reciprocal",
+            2
+          ]
+        ],
+        "expected_limited": true,
+        "limited": true,
+        "decisions": {
+          "D1": [
+            false
+          ],
+          "L2a": [
+            false,
+            true
+          ],
+          "L2b": [
+            true
+          ],
+          "L3": [
+            false,
+            true
+          ],
+          "D2": [
+            true
+          ],
+          "D3": [
+            true
+          ],
+          "L2c": [
+            true
+          ]
+        },
+        "required_witness": {
+          "inner_path_cap": 12
+        },
+        "witness": {
+          "ages_minutes": [
+            1
+          ],
+          "equal_time": [
+            false
+          ],
+          "extension_lengths": [
+            2
+          ],
+          "closure_lengths": [
+            2
+          ],
+          "inner_path_cap": [
+            12
+          ],
+          "max_extended": [
+            2
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "БЯ-11",
+        "input": "14 двухзвенных путей через H, затем H → T",
+        "target": [
+          "L2b",
+          false
+        ],
+        "expected": [
+          [
+            "chain",
+            3
+          ],
+          [
+            "chain",
+            3
+          ],
+          [
+            "chain",
+            3
+          ],
+          [
+            "chain",
+            3
+          ],
+          [
+            "chain",
+            3
+          ],
+          [
+            "chain",
+            3
+          ],
+          [
+            "chain",
+            3
+          ],
+          [
+            "chain",
+            3
+          ],
+          [
+            "chain",
+            3
+          ],
+          [
+            "chain",
+            3
+          ],
+          [
+            "chain",
+            3
+          ],
+          [
+            "chain",
+            3
+          ]
+        ],
+        "observed": [
+          [
+            "chain",
+            3
+          ],
+          [
+            "chain",
+            3
+          ],
+          [
+            "chain",
+            3
+          ],
+          [
+            "chain",
+            3
+          ],
+          [
+            "chain",
+            3
+          ],
+          [
+            "chain",
+            3
+          ],
+          [
+            "chain",
+            3
+          ],
+          [
+            "chain",
+            3
+          ],
+          [
+            "chain",
+            3
+          ],
+          [
+            "chain",
+            3
+          ],
+          [
+            "chain",
+            3
+          ],
+          [
+            "chain",
+            3
+          ]
+        ],
+        "expected_limited": true,
+        "limited": true,
+        "decisions": {
+          "D1": [
+            false
+          ],
+          "L2a": [
+            true
+          ],
+          "L2b": [
+            false,
+            true
+          ],
+          "L3": [
+            true
+          ],
+          "D2": [
+            true
+          ],
+          "D3": [
+            false
+          ],
+          "D4": [
+            false
+          ],
+          "D5": [
+            false,
+            true
+          ],
+          "D6": [
+            true
+          ],
+          "L2c": [
+            true
+          ]
+        },
+        "required_witness": {
+          "outer_path_cap": 12
+        },
+        "witness": {
+          "ages_minutes": [
+            1,
+            2
+          ],
+          "equal_time": [
+            false
+          ],
+          "extension_lengths": [
+            2,
+            3
+          ],
+          "outer_path_cap": [
+            12
+          ],
+          "max_extended": [
+            3
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "БЯ-12",
+        "input": "16 входов в H, по 10 более поздних входов в их истоки",
+        "target": [
+          "L2c",
+          false
+        ],
+        "expected": [],
+        "observed": [],
+        "expected_limited": true,
+        "limited": true,
+        "decisions": {
+          "D1": [
+            false
+          ],
+          "L2a": [
+            true
+          ],
+          "L2b": [
+            true
+          ],
+          "L3": [
+            true
+          ],
+          "D2": [
+            false,
+            true
+          ],
+          "D3": [
+            false
+          ],
+          "D4": [
+            false
+          ],
+          "D5": [
+            false
+          ],
+          "D6": [
+            true
+          ],
+          "L2c": [
+            false,
+            true
+          ]
+        },
+        "required_witness": {
+          "scan_cap": 128
+        },
+        "witness": {
+          "ages_minutes": [
+            1,
+            2
+          ],
+          "equal_time": [
+            false
+          ],
+          "extension_lengths": [
+            2
+          ],
+          "scan_cap": [
+            128
+          ],
+          "max_extended": [
+            2
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "БЯ-13",
+        "input": "Встречный перевод через 24 ч 1 мин",
+        "target": [
+          "L2a",
+          false
+        ],
+        "expected": [],
+        "observed": [],
+        "expected_limited": false,
+        "limited": false,
+        "decisions": {
+          "D1": [
+            false
+          ],
+          "L2a": [
+            false,
+            true
+          ],
+          "L2b": [
+            true
+          ],
+          "L2c": [
+            true
+          ]
+        },
+        "required_witness": {
+          "ages_minutes": 1441
+        },
+        "witness": {
+          "ages_minutes": [
+            1441
+          ],
+          "extension_lengths": []
+        },
+        "passed": true
+      },
+      {
+        "id": "БЯ-14",
+        "input": "Встречный перевод ровно через 24 ч",
+        "target": [
+          "D3",
+          true
+        ],
+        "expected": [
+          [
+            "reciprocal",
+            2
+          ]
+        ],
+        "observed": [
+          [
+            "reciprocal",
+            2
+          ]
+        ],
+        "expected_limited": false,
+        "limited": false,
+        "decisions": {
+          "D1": [
+            false
+          ],
+          "L2a": [
+            false,
+            true
+          ],
+          "L2b": [
+            true
+          ],
+          "L3": [
+            true
+          ],
+          "D2": [
+            true
+          ],
+          "D3": [
+            true
+          ],
+          "L2c": [
+            true
+          ]
+        },
+        "required_witness": {
+          "ages_minutes": 1440
+        },
+        "witness": {
+          "ages_minutes": [
+            1440
+          ],
+          "equal_time": [
+            false
+          ],
+          "extension_lengths": [
+            2
+          ],
+          "closure_lengths": [
+            2
+          ],
+          "max_extended": [
+            2
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "БЯ-15",
+        "input": "Два встречных перевода одной минуты",
+        "target": [
+          "D2",
+          true
+        ],
+        "expected": [
+          [
+            "reciprocal",
+            2
+          ]
+        ],
+        "observed": [
+          [
+            "reciprocal",
+            2
+          ]
+        ],
+        "expected_limited": false,
+        "limited": false,
+        "decisions": {
+          "D1": [
+            false
+          ],
+          "L2a": [
+            false,
+            true
+          ],
+          "L2b": [
+            true
+          ],
+          "L3": [
+            true
+          ],
+          "D2": [
+            true
+          ],
+          "D3": [
+            true
+          ],
+          "L2c": [
+            true
+          ]
+        },
+        "required_witness": {
+          "equal_time": true
+        },
+        "witness": {
+          "ages_minutes": [
+            0
+          ],
+          "equal_time": [
+            true
+          ],
+          "extension_lengths": [
+            2
+          ],
+          "closure_lengths": [
+            2
+          ],
+          "max_extended": [
+            2
+          ]
+        },
+        "passed": true
+      }
+    ],
+    "coverage": {
+      "D1": {
+        "yes": [
+          "БЯ-1"
+        ],
+        "no": [
+          "БЯ-2",
+          "БЯ-3",
+          "БЯ-4",
+          "БЯ-5",
+          "БЯ-6",
+          "БЯ-7",
+          "БЯ-8",
+          "БЯ-9",
+          "БЯ-10",
+          "БЯ-11",
+          "БЯ-12",
+          "БЯ-13",
+          "БЯ-14",
+          "БЯ-15"
+        ]
+      },
+      "D2": {
+        "yes": [
+          "БЯ-2",
+          "БЯ-3",
+          "БЯ-4",
+          "БЯ-5",
+          "БЯ-6",
+          "БЯ-7",
+          "БЯ-8",
+          "БЯ-9",
+          "БЯ-10",
+          "БЯ-11",
+          "БЯ-12",
+          "БЯ-14",
+          "БЯ-15"
+        ],
+        "no": [
+          "БЯ-4",
+          "БЯ-12"
+        ]
+      },
+      "D3": {
+        "yes": [
+          "БЯ-2",
+          "БЯ-3",
+          "БЯ-8",
+          "БЯ-10",
+          "БЯ-14",
+          "БЯ-15"
+        ],
+        "no": [
+          "БЯ-3",
+          "БЯ-4",
+          "БЯ-5",
+          "БЯ-6",
+          "БЯ-7",
+          "БЯ-8",
+          "БЯ-9",
+          "БЯ-11",
+          "БЯ-12"
+        ]
+      },
+      "D4": {
+        "yes": [
+          "БЯ-6"
+        ],
+        "no": [
+          "БЯ-3",
+          "БЯ-4",
+          "БЯ-5",
+          "БЯ-6",
+          "БЯ-7",
+          "БЯ-8",
+          "БЯ-9",
+          "БЯ-11",
+          "БЯ-12"
+        ]
+      },
+      "D5": {
+        "yes": [
+          "БЯ-5",
+          "БЯ-7",
+          "БЯ-8",
+          "БЯ-9",
+          "БЯ-11"
+        ],
+        "no": [
+          "БЯ-3",
+          "БЯ-4",
+          "БЯ-5",
+          "БЯ-6",
+          "БЯ-7",
+          "БЯ-8",
+          "БЯ-9",
+          "БЯ-11",
+          "БЯ-12"
+        ]
+      },
+      "D6": {
+        "yes": [
+          "БЯ-3",
+          "БЯ-4",
+          "БЯ-5",
+          "БЯ-6",
+          "БЯ-7",
+          "БЯ-8",
+          "БЯ-9",
+          "БЯ-11",
+          "БЯ-12"
+        ],
+        "no": [
+          "БЯ-7",
+          "БЯ-9"
+        ]
+      },
+      "L2a": {
+        "yes": [
+          "БЯ-2",
+          "БЯ-3",
+          "БЯ-4",
+          "БЯ-5",
+          "БЯ-6",
+          "БЯ-7",
+          "БЯ-8",
+          "БЯ-9",
+          "БЯ-10",
+          "БЯ-11",
+          "БЯ-12",
+          "БЯ-13",
+          "БЯ-14",
+          "БЯ-15"
+        ],
+        "no": [
+          "БЯ-2",
+          "БЯ-3",
+          "БЯ-4",
+          "БЯ-5",
+          "БЯ-6",
+          "БЯ-7",
+          "БЯ-8",
+          "БЯ-9",
+          "БЯ-10",
+          "БЯ-13",
+          "БЯ-14",
+          "БЯ-15"
+        ]
+      },
+      "L2b": {
+        "yes": [
+          "БЯ-2",
+          "БЯ-3",
+          "БЯ-4",
+          "БЯ-5",
+          "БЯ-6",
+          "БЯ-7",
+          "БЯ-8",
+          "БЯ-9",
+          "БЯ-10",
+          "БЯ-11",
+          "БЯ-12",
+          "БЯ-13",
+          "БЯ-14",
+          "БЯ-15"
+        ],
+        "no": [
+          "БЯ-11"
+        ]
+      },
+      "L2c": {
+        "yes": [
+          "БЯ-2",
+          "БЯ-3",
+          "БЯ-4",
+          "БЯ-5",
+          "БЯ-6",
+          "БЯ-7",
+          "БЯ-8",
+          "БЯ-9",
+          "БЯ-10",
+          "БЯ-11",
+          "БЯ-12",
+          "БЯ-13",
+          "БЯ-14",
+          "БЯ-15"
+        ],
+        "no": [
+          "БЯ-12"
+        ]
+      },
+      "L3": {
+        "yes": [
+          "БЯ-2",
+          "БЯ-3",
+          "БЯ-4",
+          "БЯ-5",
+          "БЯ-6",
+          "БЯ-7",
+          "БЯ-8",
+          "БЯ-9",
+          "БЯ-10",
+          "БЯ-11",
+          "БЯ-12",
+          "БЯ-14",
+          "БЯ-15"
+        ],
+        "no": [
+          "БЯ-10"
+        ]
+      }
+    }
+  },
+  "coverage": {
+    "scope": "src/cases.py only",
+    "by_suite": {
+      "unittest": {
+        "covered_lines": 20,
+        "num_statements": 20,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "percent_statements_covered": 100.0,
+        "percent_statements_covered_display": "100",
+        "num_branches": 6,
+        "num_partial_branches": 0,
+        "covered_branches": 6,
+        "missing_branches": 0,
+        "percent_branches_covered": 100.0,
+        "percent_branches_covered_display": "100"
+      },
+      "coursework_only": {
+        "covered_lines": 14,
+        "num_statements": 20,
+        "percent_covered": 61.53846153846154,
+        "percent_covered_display": "62",
+        "missing_lines": 6,
+        "excluded_lines": 0,
+        "percent_statements_covered": 70.0,
+        "percent_statements_covered_display": "70",
+        "num_branches": 6,
+        "num_partial_branches": 0,
+        "covered_branches": 2,
+        "missing_branches": 4,
+        "percent_branches_covered": 33.333333333333336,
+        "percent_branches_covered_display": "33"
+      }
+    }
+  },
+  "browser_export": {
+    "case_id": "90ef89bf783e9314bea08d6d",
+    "version": 1,
+    "transfers": 2,
+    "downloads_before_click": 0,
+    "files": [
+      "case_90ef89bf783e.json",
+      "operations.csv"
+    ],
+    "browser": "158.0.8127.0",
+    "json_matches_db": true,
+    "csv_matches_db": true,
+    "check_sha256": "351331d6ea4a0bb282a490145c69929afd0f010782e237c78dabf00854d8939e",
+    "reference": "cases -> transaction_ids; five fields read independently from transactions",
+    "fixture": {
+      "transaction_ids": [
+        21,
+        9007199254740993
+      ],
+      "out_of_case_id": 23,
+      "fields": [
+        "transaction_id",
+        "amount_paid",
+        "payment_currency",
+        "amount_received",
+        "receiving_currency"
+      ],
+      "samples": [
+        [
+          "21",
+          "123.456789012345678901",
+          "USD",
+          "110.23",
+          "EUR"
+        ],
+        [
+          "9007199254740993",
+          "0.01",
+          "EUR",
+          "0.023456789012345678",
+          "USD"
+        ]
+      ]
+    }
+  },
+  "backup_restore": {
+    "source": {
+      "transactions": {
+        "rows": 3,
+        "sha256": "fcd4b5aa97f3fc83e5bdb15c241d33258b0d5004cd322a3bfa8720a5fc9c0f16"
+      },
+      "cases": {
+        "rows": 1,
+        "sha256": "fd0e90c36afdd4c28718c8522edcc397f6bbe27b0331f7f0bea949519e9b4208"
+      },
+      "case_versions": {
+        "rows": 1,
+        "sha256": "2e4550f1e8d0d98e804ed87984a9721e7d6e74d8e0d301e0727e532030a0c477"
+      },
+      "reviews": {
+        "rows": 2,
+        "sha256": "d474b899a1f70f6d899e631762e56d67939f4f23bd89ce6a1409af554ed7cd48"
+      },
+      "stream_state": {
+        "rows": 1,
+        "sha256": "928d8ac3fd813f4311f29130c332594aa548d6e962fd6c98b66820de63b5944f"
+      }
+    },
+    "restored": {
+      "transactions": {
+        "rows": 3,
+        "sha256": "fcd4b5aa97f3fc83e5bdb15c241d33258b0d5004cd322a3bfa8720a5fc9c0f16"
+      },
+      "cases": {
+        "rows": 1,
+        "sha256": "fd0e90c36afdd4c28718c8522edcc397f6bbe27b0331f7f0bea949519e9b4208"
+      },
+      "case_versions": {
+        "rows": 1,
+        "sha256": "2e4550f1e8d0d98e804ed87984a9721e7d6e74d8e0d301e0727e532030a0c477"
+      },
+      "reviews": {
+        "rows": 2,
+        "sha256": "d474b899a1f70f6d899e631762e56d67939f4f23bd89ce6a1409af554ed7cd48"
+      },
+      "stream_state": {
+        "rows": 1,
+        "sha256": "928d8ac3fd813f4311f29130c332594aa548d6e962fd6c98b66820de63b5944f"
+      }
+    },
+    "equal": true,
+    "method": "pg_dump -Fc; pg_restore --exit-on-error into a separate empty database; ordered full rows compared for five tables"
+  },
+  "distribution": {
+    "members": 91,
+    "model_hashes": {
+      "A_plain.cbm": "e35b089542e8b7a422ea7f7af3c90cee3b8decccd188488d643904754636ee8b",
+      "A_balanced.cbm": "231710c7101720301f39bbec55b6728ec991273a81499b5a1184f050c1449170",
+      "B_plain.cbm": "6dbe67c2b33b8b90f02e36a3821d4f129c6a90a3c3c234cf62450d023d26c212",
+      "B_balanced.cbm": "135330ba4bf600de36fe48f10750c082918e96dde0edd3438b4b5d53b4a081ce",
+      "isolation_forest.joblib": "b39e46d8335328b4b73bfdac0352b31a6f6ba5804b26630d7d0ec7df83e9094b"
+    },
+    "crc_ok": true,
+    "model_id": "89040564cfef818464b6cdd4",
+    "included_examples": [
+      "examples/incoming/20261021T120700.json"
+    ],
+    "included_docs": [
+      "docs/architecture.md",
+      "docs/assets/architecture.svg",
+      "docs/assets/workspace-light.png",
+      "docs/data_card.md",
+      "docs/input_contract.md",
+      "docs/installation.md",
+      "docs/ml_evaluation.md",
+      "docs/operations.md",
+      "docs/results.md",
+      "docs/testing.md",
+      "docs/traceability.md",
+      "docs/version_comparison.md"
+    ]
+  },
+  "limits": [
+    "This run uses Linux x86_64 and an isolated PostgreSQL instance. Windows measurements and cross-platform CI have their own revisions.",
+    "Coverage is reported for one module; D1–D6, L2a–L2c and L3 are selected graph decisions.",
+    "No new minimum-hardware timing, extended reliability run or user study on live bank data."
+  ]
+}
