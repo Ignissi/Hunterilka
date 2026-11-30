@@ -1,6 +1,6 @@
 {
   "date": "2026-11-30",
-  "base_commit": "292ac5c9fe8913df78a97ccdff0a17e6564ac037",
+  "base_commit": "1d96442102849a1db582d5c0dc6b17d1f9f4d0bc",
   "environment": "Debian 13 x86-64, PostgreSQL 16.2, Streamlit AppTest, фиктивные данные сценария",
   "source_sha256": {
     "app.py": "ffc9bd1e499fb2eb00e948bc1a2b05e0d976bddd40de8df1e0d8b50e1460995a",
@@ -8,14 +8,17 @@
     "src/cases.py": "6327bb0ac8073423178d4178ccc56dd8aff05b2a8c9e58d2057862393ad7355e",
     "src/incoming.py": "39bca45600638cf47063f3c76975b537e75863d84bfdf2bdc62c4f4e2b905c3a",
     "src/ui_theme.py": "47def5468c8c55ea4f50cc60cbc01cd80ab4d56d41dffc1d6dba3ee63ee722d4",
-    "tests/acceptance_scenarios.py": "d669547b3fcbcbec47f1991e394e9e5911237e74bae269714b65e2fb5d70ed9e"
+    "tests/acceptance_scenarios.py": "f30fd424feade16f795df46c1404c536de249dc9a9192e7ba6f38abb48b70aef"
   },
   "regression": {
     "unittest": 63,
     "skipped": 0,
     "file_cases": 32,
     "threshold_cases": 8,
-    "graph_cases": 15
+    "graph_cases": 15,
+    "new_model_examples": 7,
+    "ui_shap_calls_before": 0,
+    "ui_shap_calls_after": 1
   },
   "graph_window": {
     "observed_time": "2026-01-31T12:00:00",
@@ -134,5 +137,180 @@
       "#26384c"
     ]
   },
-  "scope": "Сценарий применения смоделирован на двух карточках. Скриншоты графов сняты отдельно в Chromium из демонстрационной копии. Полевую валидацию в банке и удобство для независимых пользователей эти результаты не устанавливают."
+  "scope": "Локально повторены штатные тесты и контрольные примеры. Сценарии формы выполнены через AppTest. В SHAP-опыте сохранена контрольная карточка с заданным групповым сигналом и настоящими векторами операций. Обученные модели действительно вызваны. Светлые снимки графов и браузерная выгрузка проверены отдельно в Chromium. Полевых исследований с сотрудниками банка и повторного замера быстродействия на исходном Windows-стенде в этом прогоне нет.",
+  "learned_scores": {
+    "model_id": "89040564cfef818464b6cdd4",
+    "examples": [
+      {
+        "expected_family": "reciprocal",
+        "found_families": [
+          "reciprocal"
+        ],
+        "input_ids": [
+          1,
+          2
+        ],
+        "scored_candidates": 1,
+        "transaction_scores_match_model": true,
+        "all_candidate_scores_match_model": true
+      },
+      {
+        "expected_family": "cycle",
+        "found_families": [
+          "cycle"
+        ],
+        "input_ids": [
+          1,
+          2,
+          3
+        ],
+        "scored_candidates": 1,
+        "transaction_scores_match_model": true,
+        "all_candidate_scores_match_model": true
+      },
+      {
+        "expected_family": "chain",
+        "found_families": [
+          "chain"
+        ],
+        "input_ids": [
+          1,
+          2,
+          3
+        ],
+        "scored_candidates": 1,
+        "transaction_scores_match_model": true,
+        "all_candidate_scores_match_model": true
+      },
+      {
+        "expected_family": "fan_in",
+        "found_families": [
+          "fan_in"
+        ],
+        "input_ids": [
+          1,
+          2,
+          3
+        ],
+        "scored_candidates": 1,
+        "transaction_scores_match_model": true,
+        "all_candidate_scores_match_model": true
+      },
+      {
+        "expected_family": "fan_out",
+        "found_families": [
+          "fan_out"
+        ],
+        "input_ids": [
+          1,
+          2,
+          3
+        ],
+        "scored_candidates": 1,
+        "transaction_scores_match_model": true,
+        "all_candidate_scores_match_model": true
+      },
+      {
+        "expected_family": "gather_scatter",
+        "found_families": [
+          "fan_in",
+          "fan_out",
+          "gather_scatter"
+        ],
+        "input_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "scored_candidates": 3,
+        "transaction_scores_match_model": true,
+        "all_candidate_scores_match_model": true
+      },
+      {
+        "expected_family": "scatter_gather",
+        "found_families": [
+          "scatter_gather"
+        ],
+        "input_ids": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "scored_candidates": 1,
+        "transaction_scores_match_model": true,
+        "all_candidate_scores_match_model": true
+      }
+    ]
+  },
+  "explanation_task": {
+    "case_fixture": "Сохранённая пара, групповой сигнал задан на пороге, настоящие векторы операций.",
+    "model_id": "89040564cfef818464b6cdd4",
+    "operation_id": 901,
+    "calls_before_click": 0,
+    "calls_after_click": 1,
+    "calls_after_other_actions": 1,
+    "feature_count": 30,
+    "shap_sum_residual": 1.0658141036401503e-14,
+    "probability_matches_saved_score": true,
+    "help_available": true,
+    "unknown_account_message": true,
+    "known_account_network": {
+      "accounts": 2,
+      "transfers": 2
+    }
+  },
+  "code_listings": [
+    {
+      "path": "src/incoming.py",
+      "function": "load_batch",
+      "displayed_statements": 11,
+      "ast_matches": true
+    },
+    {
+      "path": "src/pipeline.py",
+      "function": "process_group",
+      "displayed_statements": 8,
+      "ast_matches": true
+    },
+    {
+      "path": "src/patterns.py",
+      "function": "search_patterns",
+      "displayed_statements": 2,
+      "ast_matches": true
+    },
+    {
+      "path": "src/db.py",
+      "function": "add_review",
+      "displayed_statements": 4,
+      "ast_matches": true
+    },
+    {
+      "listings_old_commit": "402480137a03",
+      "review_old_commit": "957022bdf140",
+      "compared_to": "1d96442102849a1db582d5c0dc6b17d1f9f4d0bc"
+    }
+  ],
+  "coverage": {
+    "scope": "src/cases.py, штатный unittest",
+    "summary": {
+      "covered_lines": 20,
+      "num_statements": 20,
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100",
+      "num_branches": 6,
+      "num_partial_branches": 0,
+      "covered_branches": 6,
+      "missing_branches": 0,
+      "percent_branches_covered": 100.0,
+      "percent_branches_covered_display": "100"
+    }
+  }
 }

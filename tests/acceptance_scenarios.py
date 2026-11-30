@@ -1,6 +1,7 @@
 """Дополнительные сценарии для ТЗ. Используют изолированную схему тестовой PostgreSQL."""
 
 import json
+import math
 import os
 import subprocess
 import sys
@@ -8,8 +9,11 @@ import tempfile
 from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
+from unittest.mock import patch
 from uuid import uuid4
 
+import numpy as np
+import pandas as pd
 from psycopg import sql
 from psycopg.conninfo import make_conninfo
 from streamlit.testing.v1 import AppTest
@@ -17,7 +21,9 @@ from streamlit.testing.v1 import AppTest
 from src import db
 from src.cases import build_case
 from src.graph import RollingGraph
+from src.models import explain_transaction, load_models
 from src.patterns import make_candidate
+from src.pipeline import process_group
 from src.storage import ROOT, load_config, read_json
 from tests.helpers import event
 from tests.test_incoming import batch
@@ -223,10 +229,143 @@ def operator_task():
                 os.environ["HUNTERILKA_DB"] = old_url
 
 
+def learned_scores():
+    """Найденные формы и оценки настоящих моделей на малых известных графах."""
+    config = load_config()
+    models = load_models(config=config)
+    later = "2026-01-01T01:00:00"
+    last = "2026-01-01T02:00:00"
+    samples = {
+        "reciprocal": [event(1, "A", "B"), event(2, "B", "A", later)],
+        "cycle": [event(1, "A", "B"), event(2, "B", "C", later), event(3, "C", "A", last)],
+        "chain": [event(1, "A", "B"), event(2, "B", "C", later), event(3, "C", "D", last)],
+        "fan_in": [event(i + 1, "S" + str(i), "M") for i in range(3)],
+        "fan_out": [event(i + 1, "M", "T" + str(i)) for i in range(3)],
+        "gather_scatter": [event(i + 1, "S" + str(i), "M") for i in range(3)]
+        + [event(i + 4, "M", "T" + str(i), later) for i in range(3)],
+        "scatter_gather": [
+            event(1, "A", "B"),
+            event(2, "A", "C"),
+            event(3, "B", "D", later),
+            event(4, "C", "D", later),
+        ],
+    }
+    report = []
+    for expected_family, events in samples.items():
+        state = RollingGraph(config)
+        candidate_count = 0
+        observed = set()
+        for moment in sorted({item["timestamp"] for item in events}):
+            group = [item for item in events if item["timestamp"] == moment]
+            features, scores, candidates, _ = process_group(state, group, config, models)
+            equal(len(scores), len(group))
+            expected_scores = models["transaction"].predict_proba(
+                pd.DataFrame(features)[models["meta"]["features"]]
+            )[:, 1]
+            np.testing.assert_allclose(scores, expected_scores, rtol=0, atol=1e-12)
+            equal(bool(np.all(np.isfinite(scores))), True)
+            if candidates:
+                expected = -models["structure"].score_samples(
+                    pd.DataFrame([item["features"] for item in candidates])[
+                        models["meta"]["structure_features"]
+                    ]
+                )
+                actual = [item["anomaly_score"] for item in candidates]
+                np.testing.assert_allclose(actual, expected, rtol=0, atol=1e-12)
+                equal(bool(np.all(np.isfinite(actual))), True)
+                candidate_count += len(candidates)
+                observed.update(item["family"] for item in candidates)
+        equal(expected_family in observed, True)
+        report.append(
+            {
+                "expected_family": expected_family,
+                "found_families": sorted(observed),
+                "input_ids": [item["transaction_id"] for item in events],
+                "scored_candidates": candidate_count,
+                "transaction_scores_match_model": True,
+                "all_candidate_scores_match_model": True,
+            }
+        )
+    return {"model_id": models["meta"]["model_id"], "examples": report}
+
+
+def explanation_task():
+    """Штатная форма вызывает настоящую модель только по отдельной команде."""
+    with isolated_database() as (conn, scoped):
+        config = load_config()
+        models = load_models(config=config)
+        meta = models["meta"]
+        events = [event(901, "A", "B"), event(902, "B", "A")]
+        features, scores, _, _ = process_group(RollingGraph(config), events, config, models)
+        candidate = make_candidate("reciprocal", events, ["A", "B"], events[0]["timestamp"])
+        # Контрольная сохранённая карточка с групповым сигналом на пороге.
+        # Её векторы и оценки операций вычислены настоящей моделью.
+        candidate["anomaly_score"] = meta["structure_threshold"]
+        vectors = {item["transaction_id"]: vector for item, vector in zip(events, features)}
+        values = {item["transaction_id"]: score for item, score in zip(events, scores)}
+        case = build_case(candidate, values, vectors, meta)
+        db.insert_transactions(conn, events)
+        db.save_case(conn, case)
+        with patch.dict(os.environ, {"HUNTERILKA_DB": scoped}):
+            with patch("src.models.explain_transaction", wraps=explain_transaction) as compute:
+                app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=45).run()
+                equal(len(app.exception), 0)
+                calls_before = equal(compute.call_count, 0)
+                app.button(key="explain_" + case["case_id"]).click().run()
+                equal(len(app.exception), 0)
+                calls_after = equal(compute.call_count, 1)
+                table = next(
+                    frame.value for frame in app.dataframe if "Вклад" in frame.value.columns
+                )
+                chosen = int(app.selectbox(key="shap_" + case["case_id"]).value)
+                expected = explain_transaction(
+                    models["transaction"], vectors[chosen], meta["features"]
+                )
+                equal(list(table["Признак"]), list(expected["table"]["Признак"]))
+                np.testing.assert_allclose(
+                    table["Вклад"], expected["table"]["Вклад"], rtol=0, atol=1e-12
+                )
+                residual = abs(expected["base"] + float(table["Вклад"].sum()) - expected["raw"])
+                equal(math.isclose(residual, 0, abs_tol=1e-8), True)
+                equal(math.isclose(expected["score"], values[chosen], abs_tol=1e-12), True)
+                help_visible = any(
+                    "## Как рассмотреть случай" in item.value for item in app.markdown
+                )
+                equal(help_visible, True)
+                app.text_input(key="network_search").set_value("missing-account").run()
+                equal(any("Счёт не найден" in item.value for item in app.info), True)
+                equal(len(app.exception), 0)
+                app.text_input(key="network_search").set_value("A").run()
+                app.button(key="network_build").click().run()
+                equal(len(app.exception), 0)
+                equal(any("2 счетов и 2 переводов" in item.value for item in app.caption), True)
+                equal(compute.call_count, 1)
+                return {
+                    "case_fixture": "Сохранённая пара, групповой сигнал задан на пороге, настоящие векторы операций.",
+                    "model_id": meta["model_id"],
+                    "operation_id": chosen,
+                    "calls_before_click": calls_before,
+                    "calls_after_click": calls_after,
+                    "calls_after_other_actions": compute.call_count,
+                    "feature_count": len(table),
+                    "shap_sum_residual": residual,
+                    "probability_matches_saved_score": True,
+                    "help_available": help_visible,
+                    "unknown_account_message": True,
+                    "known_account_network": {"accounts": 2, "transfers": 2},
+                }
+
+
 if __name__ == "__main__":
     print(
         json.dumps(
-            {"graph_window": graph_window(), "inbox": inbox_log(), "operator_scenario": operator_task()},
+            {
+                "graph_window": graph_window(),
+                "inbox": inbox_log(),
+                "operator_scenario": operator_task(),
+                "learned_scores": learned_scores(),
+                "explanation_task": explanation_task(),
+            },
             ensure_ascii=False,
             indent=2,
         )
