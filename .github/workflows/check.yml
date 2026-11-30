@@ -28,10 +28,14 @@ jobs:
         run: python -m tests.docker_launch
       - name: Check file boundaries, case thresholds and graph paths
         run: python -m tests.coursework coursework-results.json
+      - name: Verify the intake rules and the operator workflow
+        run: python -m tests.acceptance_scenarios > additional-acceptance.json
       - uses: actions/upload-artifact@v4
         with:
           name: coursework-results
-          path: coursework-results.json
+          path: |
+            coursework-results.json
+            additional-acceptance.json
       - run: python -m compileall -q src scripts tests app.py
   coursework-windows:
     name: Coursework cases on Windows 11

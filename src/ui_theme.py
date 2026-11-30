@@ -34,7 +34,7 @@ html[data-palette=light] #graph-hint{color:#43556a}
 html[data-palette=light] #edge-detail{background:#fff;border-color:#8799aa;color:#162737}
 </style><script>
 (()=>{
- const map={"#402233":"#f7dfe7","#162438":"#e7eef3","#ff617d":"#a42145","#52637b":"#587085","#55303e":"#f5c9d7","#ffabbb":"#881939","#f3e9ef":"#272232","#8c9eb5":"#35465a","#f8c473":"#875200","#465871":"#53667a"};
+ const map={"#dce8fa":"#26384c","#402233":"#f7dfe7","#162438":"#e7eef3","#ff617d":"#a42145","#52637b":"#587085","#55303e":"#f5c9d7","#ffabbb":"#881939","#f3e9ef":"#272232","#8c9eb5":"#35465a","#f8c473":"#875200","#465871":"#53667a"};
  const recolor=(v,light)=>typeof v==="string"?(light&&map[v]||v):v&&typeof v==="object"?Object.fromEntries(Object.entries(v).map(([k,n])=>[k,recolor(n,light)])):v;
  const ns=nodes.get().map(n=>({id:n.id,color:n.color,font:n.font})), es=edges.get().map(e=>({id:e.id,color:e.color}));
  let app;try{app=window.parent.document.querySelector('[data-testid="stApp"]');}catch(e){}

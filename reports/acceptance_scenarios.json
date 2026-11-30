@@ -1,0 +1,138 @@
+{
+  "date": "2026-11-30",
+  "base_commit": "292ac5c9fe8913df78a97ccdff0a17e6564ac037",
+  "environment": "Debian 13 x86-64, PostgreSQL 16.2, Streamlit AppTest, фиктивные данные сценария",
+  "source_sha256": {
+    "app.py": "ffc9bd1e499fb2eb00e948bc1a2b05e0d976bddd40de8df1e0d8b50e1460995a",
+    "src/graph.py": "86227a2e131fba750fabc56d7cd2b1ee2b3baca3f389f7ad6a4cdbacfe36e9fb",
+    "src/cases.py": "6327bb0ac8073423178d4178ccc56dd8aff05b2a8c9e58d2057862393ad7355e",
+    "src/incoming.py": "39bca45600638cf47063f3c76975b537e75863d84bfdf2bdc62c4f4e2b905c3a",
+    "src/ui_theme.py": "47def5468c8c55ea4f50cc60cbc01cd80ab4d56d41dffc1d6dba3ee63ee722d4",
+    "tests/acceptance_scenarios.py": "d669547b3fcbcbec47f1991e394e9e5911237e74bae269714b65e2fb5d70ed9e"
+  },
+  "regression": {
+    "unittest": 63,
+    "skipped": 0,
+    "file_cases": 32,
+    "threshold_cases": 8,
+    "graph_cases": 15
+  },
+  "graph_window": {
+    "observed_time": "2026-01-31T12:00:00",
+    "input_times": [
+      "2026-01-01T11:59:00",
+      "2026-01-01T12:00:00",
+      "2026-01-01T12:01:00"
+    ],
+    "expected_ids": [
+      3
+    ],
+    "actual_ids": [
+      3
+    ]
+  },
+  "inbox": [
+    {
+      "case": "first",
+      "exit": 0,
+      "message": "20260101T120000.json · {'scanned': 2, 'search_truncated': False, 'limited_walks': 0, 'generated': 0, 'retained': 0, 'dropped': 0, 'saved_cases': 0}",
+      "count": 1,
+      "saved_id": 71,
+      "saved_amount": "10.00",
+      "cursor": "2026-01-01T12:00:00"
+    },
+    {
+      "case": "identical",
+      "exit": 0,
+      "message": "20260101T120000.json · {'saved_cases': 0, 'skipped_group': True}",
+      "count": 1,
+      "saved_id": 71,
+      "saved_amount": "10.00",
+      "cursor": "2026-01-01T12:00:00"
+    },
+    {
+      "case": "modified",
+      "exit": 1,
+      "message": "ValueError: Опоздавшая или изменённая группа: курсор уже прошёл её время.",
+      "count": 1,
+      "saved_id": 71,
+      "saved_amount": "10.00",
+      "cursor": "2026-01-01T12:00:00"
+    },
+    {
+      "case": "late",
+      "exit": 1,
+      "message": "ValueError: Опоздавшая или изменённая группа: курсор уже прошёл её время.",
+      "count": 1,
+      "saved_id": 71,
+      "saved_amount": "10.00",
+      "cursor": "2026-01-01T12:00:00"
+    }
+  ],
+  "operator_scenario": {
+    "input": "Две разные карточки за два дня, по два встречных перевода.",
+    "selected_ids": [
+      101,
+      102
+    ],
+    "target_case": "4f512ecdf54664b096d5c3b8",
+    "other_case": "f467d11c837b4eadbea73c45",
+    "ground": "сигнал Isolation Forest",
+    "review_status": "Требует проверки",
+    "note": "Встречные переводы между A1 и B1 направлены на проверку.",
+    "note_visible_in_new_session": true,
+    "target_only_after_filter": true,
+    "incompatible_model_message": true,
+    "missing_features_message": true,
+    "calculation_unavailable_in_both": true,
+    "invalid_period_blocked": true,
+    "mode": "Streamlit AppTest, учебная роль, без внешнего пользователя"
+  },
+  "light_theme_demo": {
+    "card": {
+      "case_id": "4d95ad46828a82dafe1e941d",
+      "version": 1,
+      "ids": [
+        3780591,
+        3838865
+      ]
+    },
+    "case_nodes": [
+      [
+        "0266F880",
+        "#26384c"
+      ],
+      [
+        "021353D0",
+        "#26384c"
+      ]
+    ],
+    "network_account": "8021353D0",
+    "network_nodes": [
+      [
+        "018AB0F0",
+        "#26384c"
+      ],
+      [
+        "0266F880",
+        "#26384c"
+      ],
+      [
+        "00910CC0",
+        "#26384c"
+      ],
+      [
+        "021353D0",
+        "#26384c"
+      ]
+    ],
+    "network_caption": "В срезе 4 счетов и 109 переводов. Красное: операции сохранённых случаев; серое: остальные связи.",
+    "browser": "158.0.8127.0",
+    "theme_cycle": [
+      "#26384c",
+      "#dce8fa",
+      "#26384c"
+    ]
+  },
+  "scope": "Сценарий применения смоделирован на двух карточках. Скриншоты графов сняты отдельно в Chromium из демонстрационной копии. Полевую валидацию в банке и удобство для независимых пользователей эти результаты не устанавливают."
+}
