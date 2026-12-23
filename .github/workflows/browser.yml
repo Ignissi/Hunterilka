@@ -1,0 +1,61 @@
+name: Проверка облачного запуска
+on:
+  push:
+    branches: [browser]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Подготовить браузер для проверки рабочего места
+        run: |
+          python -m pip install playwright
+          python -m playwright install chromium
+      - name: Дождаться карточки на той же вкладке и проверить выгрузки
+        run: |
+          bash .devcontainer/start.sh
+          curl -fsS --max-time 10 http://127.0.0.1:8501/_stcore/health
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from tests.browser_export import CARD_MARKER
+
+          url = "http://127.0.0.1:8501/"
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch()
+              page = browser.new_page()
+              response = page.goto(url)
+              assert response.status == 200
+              page.get_by_text("Рабочее место откроется автоматически.", exact=False).wait_for(timeout=30000)
+              print("Начальный экран доступен до импорта: HTTP 200", flush=True)
+              page.get_by_text(CARD_MARKER).first.wait_for(timeout=900000)
+              print("Карточка открылась на той же вкладке", flush=True)
+              browser.close()
+          PY
+          python -m tests.browser_theme http://127.0.0.1:8501/
+          python -m tests.browser_export http://127.0.0.1:8501/
+          python - <<'PY'
+          from streamlit.testing.v1 import AppTest
+          from src import db
+          with db.connect() as conn:
+              n = conn.execute("SELECT COUNT(*) AS n FROM cases").fetchone()["n"]
+              print("Случаев в базе:", n)
+              assert n == 396
+          app = AppTest.from_file("app.py").run(timeout=150)
+          assert not app.exception and not app.error, (app.exception, app.error)
+          print("Вкладки:", [t.label for t in app.tabs])
+          assert {"Рабочее место", "Сеть", "Оценка модели", "Справка"} <= {t.label for t in app.tabs}
+          assert any(m.label == "Случаев" and m.value == "396" for m in app.metric)
+          PY
+      - name: Диагностика запуска
+        if: failure()
+        run: tail -n 40 /tmp/hunterilka-start.log
