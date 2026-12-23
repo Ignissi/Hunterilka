@@ -28,6 +28,20 @@ const labels=new Map([
  ["Use system setting","Как в системе"],
  ["Light","Светлая"], ["Dark","Тёмная"], ["Custom Theme","Тема Хантерилки"],
  ["Edit active theme","Изменить текущую тему"],
+ ["Changes made to the active theme will exist for the duration of a session. To discard changes and recover the original theme, refresh the page.",
+  "Изменения действуют до конца сеанса. Чтобы вернуть исходную тему, обновите страницу."],
+ ["Primary color","Цвет акцента"],
+ ["Primary accent color for interactive elements.","Цвет кнопок и других активных элементов."],
+ ["Background color","Основной фон"],
+ ["Background color for the main content area.","Фон рабочей области."],
+ ["Secondary background color","Дополнительный фон"],
+ ["Background color used for the sidebar and most interactive widgets.",
+  "Фон боковой панели и большинства элементов управления."],
+ ["Text color","Цвет текста"], ["Color used for almost all text.","Основной цвет текста."],
+ ["To save your changes, copy your custom theme into the clipboard and paste it into the",
+  "Чтобы сохранить изменения, скопируйте настройки темы и вставьте их в раздел"],
+ ["section of your","файла"], ["file.","."],
+ ["Copy theme to clipboard","Скопировать настройки темы"], ["Copied to clipboard","Настройки скопированы"],
  ["Close","Закрыть"], ["Close modal","Закрыть окно"],
  ["Open dropdown","Открыть список"], ["Select...","Выберите тему"],
  ["Rerun","Перезапустить"], ["Print","Печать"], ["About","О приложении"],
@@ -38,8 +52,9 @@ const labels=new Map([
 function translate(root){
  const nodes=doc.createTreeWalker(root,NodeFilter.SHOW_TEXT);
  while(nodes.nextNode()){
-  const node=nodes.currentNode, key=node.data.trim();
-  if(labels.has(key))node.data=node.data.replace(key,labels.get(key));
+  const node=nodes.currentNode, raw=node.data.trim();
+  const translated=labels.get(raw.replace(/\s+/g," "));
+  if(translated)node.data=translated==="." ? "." : node.data.replace(raw,translated);
  }
  for(const el of root.querySelectorAll("[title],[aria-label]")){
   for(const attr of ["title","aria-label"]){
@@ -51,10 +66,10 @@ function translate(root){
 function localize(){
  const menu=doc.querySelector('[data-testid="stMainMenuList"]');
  if(menu)translate(menu);
- const modal=doc.querySelector('input[name="wideMode"]')?.closest('[data-testid="stDialog"]');
+ const modal=doc.querySelector('input[name="wideMode"],[data-testid="stThemeCreatorDialog"]')?.closest('[data-testid="stDialog"]');
  if(!modal)return;
  translate(modal);
- doc.querySelectorAll('[data-testid="stSelectboxVirtualDropdown"]').forEach(translate);
+ doc.querySelectorAll('[data-testid="stSelectboxVirtualDropdown"],[role="tooltip"],[data-baseweb="tooltip"]').forEach(translate);
 }
 if(app){
  sync();localize();

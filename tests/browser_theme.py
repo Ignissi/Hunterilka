@@ -43,6 +43,18 @@ def check_page(page):
             expect(app).not_to_have_css("background-color", colors[-1])
         colors.append(app.evaluate("el => getComputedStyle(el).backgroundColor"))
     assert len(set(colors)) == 3, colors
+    edit = dialog.get_by_text("Изменить текущую тему", exact=True)
+    if edit.count():
+        edit.click()
+        editor = page.locator('[data-testid="stThemeCreatorDialog"]')
+        editor.wait_for()
+        print("Редактор темы:", editor.inner_text(), flush=True)
+        for text in ("Цвет акцента", "Основной фон", "Цвет текста", "Дополнительный фон",
+                     "Изменения действуют до конца сеанса", "Скопировать настройки темы"):
+            expect(editor).to_contain_text(text)
+        expect(editor).not_to_contain_text("To save your changes")
+        page.locator('[data-testid="stThemeCreatorBack"]').click()
+        expect(dialog).to_contain_text("Настройки")
     page.keyboard.press("Escape")
     expect(dialog).not_to_be_visible()
     expect(marker).to_have_text(case)
