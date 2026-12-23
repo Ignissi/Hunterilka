@@ -1,0 +1,37 @@
+{
+  "name": "Хантерилка",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:4": {}
+  },
+  "remoteUser": "vscode",
+  "postCreateCommand": [
+    "python",
+    "-m",
+    "pip",
+    "install",
+    "--disable-pip-version-check",
+    "-r",
+    "requirements.txt"
+  ],
+  "postStartCommand": [
+    "bash",
+    ".devcontainer/start.sh"
+  ],
+  "forwardPorts": [
+    8501
+  ],
+  "portsAttributes": {
+    "8501": {
+      "label": "Хантерилка",
+      "onAutoForward": "openBrowser",
+      "protocol": "http"
+    },
+    "55432": {
+      "onAutoForward": "ignore"
+    }
+  },
+  "otherPortsAttributes": {
+    "onAutoForward": "ignore"
+  }
+}
