@@ -41,6 +41,7 @@ jobs:
               print("Карточка открылась на той же вкладке", flush=True)
               browser.close()
           PY
+          python -m tests.browser_theme http://127.0.0.1:8501/
           python -m tests.browser_export http://127.0.0.1:8501/
           python - <<'PY'
           from streamlit.testing.v1 import AppTest

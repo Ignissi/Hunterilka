@@ -12,13 +12,63 @@ const btn=document.querySelector("button"), note=document.querySelector("small")
 let doc, app;
 try {doc=window.parent.document;app=doc.querySelector('[data-testid="stApp"]');}catch(e){}
 function sync(){if(app)document.body.style.color=getComputedStyle(app).color;}
-if(app){sync();new MutationObserver(sync).observe(app,{attributes:true});}
+// Streamlit 1.45.1 renders the chooser in a portal outside the dialog.
+// Keep its option IDs, values, React nodes and callbacks intact.
+const labels=new Map([
+ ["Settings","Настройки"],
+ ["Development","Для разработчика"],
+ ["Run on save","Обновлять при сохранении"],
+ ["Automatically updates the app when the underlying code is updated.",
+  "После сохранения кода приложение обновится автоматически."],
+ ["Appearance","Внешний вид"],
+ ["Wide mode","Широкий режим"],
+ ["Turn on to make this app occupy the entire width of the screen.",
+  "Рабочая область занимает всю ширину окна."],
+ ["Choose app theme, colors and fonts","Тема оформления"],
+ ["Use system setting","Как в системе"],
+ ["Light","Светлая"], ["Dark","Тёмная"], ["Custom Theme","Тема Хантерилки"],
+ ["Edit active theme","Изменить текущую тему"],
+ ["Close","Закрыть"], ["Close modal","Закрыть окно"],
+ ["Open dropdown","Открыть список"], ["Select...","Выберите тему"],
+ ["Rerun","Перезапустить"], ["Print","Печать"], ["About","О приложении"],
+ ["Developer options","Для разработчика"], ["Clear cache","Очистить кеш"],
+ ["Get help","Справка"], ["Report a bug","Сообщить об ошибке"],
+ ["Save a snapshot","Сохранить снимок"], ["Record a screencast","Записать видео с экрана"]
+]);
+function translate(root){
+ const nodes=doc.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ while(nodes.nextNode()){
+  const node=nodes.currentNode, key=node.data.trim();
+  if(labels.has(key))node.data=node.data.replace(key,labels.get(key));
+ }
+ for(const el of root.querySelectorAll("[title],[aria-label]")){
+  for(const attr of ["title","aria-label"]){
+   const key=el.getAttribute(attr);
+   if(labels.has(key))el.setAttribute(attr,labels.get(key));
+  }
+ }
+}
+function localize(){
+ const menu=doc.querySelector('[data-testid="stMainMenuList"]');
+ if(menu)translate(menu);
+ const modal=doc.querySelector('input[name="wideMode"]')?.closest('[data-testid="stDialog"]');
+ if(!modal)return;
+ translate(modal);
+ doc.querySelectorAll('[data-testid="stSelectboxVirtualDropdown"]').forEach(translate);
+}
+if(app){
+ sync();localize();
+ const palette=new MutationObserver(sync), settings=new MutationObserver(localize);
+ palette.observe(app,{attributes:true});
+ settings.observe(doc.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["title","aria-label"]});
+ window.addEventListener("pagehide",()=>{palette.disconnect();settings.disconnect();},{once:true});
+}
 btn.onclick=()=>{
  const menu=doc&&doc.querySelector('[data-testid="stMainMenu"] button,button[data-testid="stMainMenu"],[data-testid="stMainMenu"]');
- if(!menu){note.textContent="Меню ⋮ → Settings → Theme";return;}
+ if(!menu){note.textContent="Меню ⋮ → Настройки → Тема оформления";return;}
  menu.click();
  let i=0;const find=()=>{const item=[...doc.querySelectorAll('[data-testid="stMainMenuList"] li,[role="menuitem"],ul li,button')].find(el=>/^Settings(?:\s|$)|^Настройки(?:\s|$)/i.test(el.innerText.trim()));
- if(item){item.click();note.textContent="";}else if(++i<20)setTimeout(find,40);else note.textContent="Меню ⋮ → Settings → Theme";};find();
+ if(item){item.click();note.textContent="";}else if(++i<20)setTimeout(find,40);else note.textContent="Меню ⋮ → Настройки → Тема оформления";};find();
 };
 </script></html>"""
 
