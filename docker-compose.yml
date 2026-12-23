@@ -2,6 +2,7 @@ name: hunterilka-v2
 services:
   postgres:
     image: postgres:16
+    shm_size: "512m"
     container_name: hunterilka-v2-postgres
     environment:
       POSTGRES_USER: hunterilka
