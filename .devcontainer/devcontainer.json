@@ -33,5 +33,6 @@
   },
   "otherPortsAttributes": {
     "onAutoForward": "ignore"
-  }
+  },
+  "waitFor": "postStartCommand"
 }
