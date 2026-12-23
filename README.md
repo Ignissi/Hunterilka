@@ -5,13 +5,6 @@
 <p align="center"><strong>Python 3.12 · CatBoost · Isolation Forest · NetworkX · PostgreSQL · Docker · Streamlit</strong></p>
 
 <p align="center">
-  <strong><a href="https://ignissi.github.io/Hunterilka/">Открыть материалы проекта</a></strong> ·
-  <a href="https://ignissi.github.io/Hunterilka/#diagrams">Схемы из РПЗ</a> ·
-  <a href="https://ignissi.github.io/Hunterilka/#checks">Поиск по 64 проверкам</a> ·
-  <a href="https://ignissi.github.io/Hunterilka/#code">Листинг</a>
-</p>
-
-<p align="center">
   <a href="#архитектура">Архитектура</a> ·
   <a href="#результаты">Результаты</a> ·
   <a href="#стек">Стек</a> ·
